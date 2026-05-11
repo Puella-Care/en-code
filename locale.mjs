@@ -1,4 +1,11 @@
+// this file belongs to /lib/ internally, and to `en-code` repo externally
+// normally for l10n there should be a plain storage of template strings like `アクセルコンボを{{%n}}回発動` or whatever
+// if templates somehow become less of maintenence burden and adequately flexible, this file might be abandoned
+// right now it's not the case and it's too far from being the case to even consider
+
 export const getMissionDescription = (mission, { charaList }) => {
+  // yes, to be pedantically DRY, it should be new RegExp(`^(?<missionType>${Object.keys(tlMap).map(RegExp.escape).join('|')})(?<missionValue>.*)$`)
+  // no, this is still preferable, because mission set is constant
   const { missionType, missionValue } = /^(?<missionType>ACTION_|CLEAR|COMBO_ACCELE_|COMBO_BLAST_|COMBO_CHARGE_|COUNT_CONNECT_|COUNT_MAGIA_|HP_|MEMBER_CHARA_|NOT_CONTINUE|NOT_DEAD|ONLY_DAMAGE_ATTRIBUTE_|ONLY_MEMBER_COUNT_|WAVE_)(?<missionValue>.*)$/.exec(mission)?.groups ?? {};
   const attributeMap = {
     FIRE: '火属性',
